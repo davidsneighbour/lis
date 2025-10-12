@@ -1,0 +1,69 @@
+- lis_version: 1
+  meta:
+    id: hyphens.basic
+    title: Hyphen usage (compound modifiers)
+    status: active
+    severity: warn
+    rationale: Keep prose consistent and readable.
+    owners: [patrick]
+  scope:
+    applies_to: [writing]
+    languages: [en-GB]
+    contexts: [blog, docs]
+  rule:
+    instruction: >
+      Use hyphens for compound modifiers before a noun (e.g., 'end-to-end
+      encryption'), do not hyphenate after the noun unless required by convention.
+    details:
+      - Avoid hyphenating adverb + adjective (e.g., 'highly available system').
+      - Prefer short, unambiguous compounds; if unclear, rewrite.
+    examples:
+      positive:
+        - text: "An end-to-end pipeline improves reliability."
+        - text: "The system is highly available."
+      negative:
+        - text: "An end to end pipeline improves reliability."
+        - text: "A highly-available system."
+    enforcement:
+      check: stylistic
+      autofix: rewrite_compound_modifiers
+      ask_back_when_uncertain: true
+  exceptions:
+    - "Brand names or established terms (e.g., 'open-source' allowed by house style)."
+  references:
+    - label: Guardian style guide (hyphens)
+      url: https://www.theguardian.com/guardian-observer-style-guide-h
+
+- lis_version: 1
+  meta:
+    id: hyphens.house-style
+    title: Hyphens house style
+    status: active
+    severity: warn
+    rationale: Consistency with house style.
+  scope:
+    applies_to: [writing, markdown]
+    languages: [en-GB]
+  rule:
+    instruction: >
+      Use hyphens for compound modifiers before a noun; avoid hyphens in adverb + adjective;
+      prefer rewriting if ambiguity remains.
+    details:
+      - "Before noun: 'command-line tools', 'end-to-end tests'."
+      - "After noun: avoid unless established ('tools are command line' -> prefer 'the tools are command line based')."
+      - "Do not hyphenate adverb + adjective: 'highly available service', not 'highly-available'."
+    examples:
+      positive:
+        - text: "End-to-end tests run nightly."
+        - text: "The service is highly available."
+      negative:
+        - text: "End to end tests run nightly."
+        - text: "A highly-available service."
+    enforcement:
+      check: stylistic
+      ask_back_when_uncertain: true
+  exceptions:
+    - "Follow brand/product spellings verbatim."
+  references:
+    - label: Guardian style guide (hyphens)
+      url: https://www.theguardian.com/guardian-observer-style-guide-h

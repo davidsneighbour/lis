@@ -1,0 +1,29 @@
+lis_version: 1
+meta:
+  id: code.collapse.markdown
+  title: Collapsible code blocks in Markdown
+  status: active
+  severity: info
+  rationale: Improve scannability of long examples.
+scope:
+  applies_to: [markdown, writing]
+rule:
+  instruction: >
+    Wrap long code samples (>30 lines) in a collapsible details/summary
+    block; keep a short, non-collapsed snippet above if helpful.
+  details:
+    - Use HTML details/summary in Markdown.
+    - The <summary> must include language and intent (e.g., "Full TS implementation").
+    - Avoid nesting collapsibles.
+  examples:
+    positive:
+      - text: "<details>\n<summary>Full TS implementation</summary>\n\n```ts\n// ... long code ...\n```\n</details>"
+    negative:
+      - text: "A 120-line code block without any summary or collapse."
+  enforcement:
+    check: stylistic
+    autofix: wrap_long_code_in_details
+    ask_back_when_uncertain: false
+references:
+  - label: MDN <details> element
+    url: https://developer.mozilla.org/docs/Web/HTML/Element/details
