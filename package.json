@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Local Instruction Specification (LIS) v1 tools and rules",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   },
   "scripts": {
     "validate": "tsx ./.llm/scripts/validate-lis.ts",
@@ -13,12 +13,12 @@
     "build": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "yaml": "2.6.0",
-    "zod": "3.23.8"
+    "yaml": "2.8.1",
+    "zod": "4.1.12"
   },
   "devDependencies": {
-    "@types/node": "22.7.4",
-    "tsx": "4.19.1",
-    "typescript": "5.6.3"
+    "@types/node": "24.7.2",
+    "tsx": "4.20.6",
+    "typescript": "5.9.3"
   }
 }

@@ -5,9 +5,9 @@
  * Node.js 22+, ESM, strict mode.
  */
 
-import { readdir, readFile } from 'node:fs/promises';
+import fs from 'node:fs/promises';
 import { extname, resolve } from 'node:path';
-import { z } from 'zod';
+import { z, ZodError } from 'zod';
 
 /** Type guard for narrowing unknown to Error */
 function isError(value: unknown): value is Error {
@@ -19,7 +19,6 @@ function formatError(err: unknown): string {
   return isError(err) ? err.message : String(err);
 }
 
-// --- Zod schema (mirrors LIS v1 types.d.ts)
 const LisSchema = z.object({
   lis_version: z.literal(1),
   meta: z.object({
@@ -61,12 +60,13 @@ const LisSchema = z.object({
         label: z.string().min(1, 'Reference label required'),
         url: z
           .string()
-          .url('Reference URL must be valid (https://...)')
-          .min(1, 'Reference URL required'),
-      })
+          .min(1, 'Reference URL required')
+          .url('Reference URL must be valid (https://...)'),
+      }).strict()
     )
     .nonempty('At least one reference with URL is required'),
-});
+
+}).strict();
 
 type Lis = z.infer<typeof LisSchema>;
 
@@ -105,14 +105,14 @@ function normalizeToList(doc: unknown, labelPrefix: string): { item: unknown; la
  */
 async function validateAllRules(): Promise<void> {
   const rulesDir = resolve('.llm', 'rules');
-  const files = (await readdir(rulesDir)).filter((f) => extname(f) === '.yaml');
+  const files = (await fs.readdir(rulesDir)).filter((f) => extname(f) === '.yaml');
 
   const yaml = await import('yaml');
   let hasError = false;
 
   for (const file of files) {
     const path = resolve(rulesDir, file);
-    const content = await readFile(path, 'utf8');
+    const content = await fs.readFile(path, 'utf8');
 
     try {
       const docs = yaml.parseAllDocuments(content, { prettyErrors: true });
@@ -136,7 +136,11 @@ async function validateAllRules(): Promise<void> {
       }
     } catch (err: unknown) {
       hasError = true;
-      console.error(`❌ ${file} — ${formatError(err)}`);
+      if (err instanceof ZodError) {
+        console.error(`❌ ${file} — ${JSON.stringify(err.issues, null, 2)}`);
+      } else {
+        console.error(`❌ ${file} — ${formatError(err)}`);
+      }
     }
   }
 
@@ -147,7 +151,4 @@ async function validateAllRules(): Promise<void> {
   }
 }
 
-validateAllRules().catch((err: unknown) => {
-  console.error('Validation failed:', formatError(err));
-  process.exit(1);
-});
+await validateAllRules();
